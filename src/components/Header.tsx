@@ -1,14 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
-	HoverCard,
-	HoverCardContent,
-	HoverCardTrigger,
-} from "@/components/ui/hover-card";
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { getHeaderNav, getPersonData } from "@/data/portfolio";
 import { projects } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 const navItems = getHeaderNav();
 const person = getPersonData();
@@ -35,35 +37,37 @@ export default function Header() {
 				<nav className="flex flex-wrap gap-2">
 					{visibleNavItems.map((item) =>
 						item.to === "/projects" ? (
-							<HoverCard key={item.to} openDelay={80} closeDelay={80}>
-								<HoverCardTrigger asChild>
+							<DropdownMenu key={item.to}>
+								<DropdownMenuTrigger asChild>
 									<Button
+										type="button"
 										variant="nav"
 										size="md"
-										className={
+										className={cn(
+											"group",
 											isProjectsRoute
 												? "!border-foreground !bg-foreground !text-white hover:!text-white"
-												: undefined
-										}
+												: undefined,
+										)}
 									>
 										{item.label}
-										<ChevronDown className="h-3.5 w-3.5" />
+										<ChevronDown className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180" />
 									</Button>
-								</HoverCardTrigger>
-								<HoverCardContent
+								</DropdownMenuTrigger>
+								<DropdownMenuContent
 									align="end"
 									sideOffset={10}
-									className="w-72 rounded-none border-border p-2"
+									collisionPadding={24}
+									className="w-[min(18rem,calc(100vw-3rem))] rounded-none border-border p-2"
 								>
 									<div className="flex flex-col gap-1">
-										<Button
-											asChild
-											variant="nav"
-											size="md"
-											className="w-full justify-start font-bold"
-										>
+										<DropdownMenuItem asChild>
 											<Link
 												to={item.to}
+												className={cn(
+													buttonVariants({ variant: "nav", size: "md" }),
+													"w-full justify-start font-bold",
+												)}
 												activeProps={{
 													className:
 														"!border-foreground !bg-foreground !text-white hover:!text-white",
@@ -71,18 +75,16 @@ export default function Header() {
 											>
 												All Projects
 											</Link>
-										</Button>
+										</DropdownMenuItem>
 										{projects.map((project) => (
-											<Button
-												key={project.slug}
-												asChild
-												variant="nav"
-												size="md"
-												className="w-full justify-start font-bold"
-											>
+											<DropdownMenuItem key={project.slug} asChild>
 												<Link
 													to="/projects/$slug"
 													params={{ slug: project.slug }}
+													className={cn(
+														buttonVariants({ variant: "nav", size: "md" }),
+														"w-full justify-start font-bold",
+													)}
 													activeProps={{
 														className:
 															"!border-foreground !bg-foreground !text-white hover:!text-white",
@@ -90,11 +92,11 @@ export default function Header() {
 												>
 													{project.title}
 												</Link>
-											</Button>
+											</DropdownMenuItem>
 										))}
 									</div>
-								</HoverCardContent>
-							</HoverCard>
+								</DropdownMenuContent>
+							</DropdownMenu>
 						) : (
 							<Button key={item.to} asChild variant="nav" size="md">
 								<Link
