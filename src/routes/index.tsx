@@ -209,7 +209,7 @@ function Home() {
 						<Link to="/projects">See all</Link>
 					</Button>
 				</div>
-				<div className="grid gap-4 md:grid-cols-3 md:[grid-auto-rows:1fr]">
+				<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
 					{featuredProjects.map((project, index) => (
 						<motion.div
 							key={project.slug}
@@ -229,7 +229,11 @@ function Home() {
 										className="aspect-video w-full border-b border-border object-cover"
 										loading="lazy"
 									/>
-								) : null}
+								) : (
+									<div className="hidden aspect-video place-items-center border border-border bg-popover font-pixel-triangle text-xl tracking-wider text-muted-foreground uppercase lg:grid">
+										{project.status}
+									</div>
+								)}
 								<CardHeader className="space-y-4">
 									<CardTitle className="font-pixel-square text-xl tracking-wide uppercase">
 										{project.title}
