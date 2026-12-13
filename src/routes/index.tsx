@@ -221,7 +221,7 @@ function Home() {
 								delay: revealDelay(index, 0.025),
 							}}
 						>
-							<Card className="h-full rounded-none border border-border shadow-none">
+							<Card className="relative h-full rounded-none border border-border shadow-none">
 								{project.image ? (
 									<img
 										src={project.image}
@@ -259,6 +259,8 @@ function Home() {
 											<Link
 												to="/projects/$slug"
 												params={{ slug: project.slug }}
+												className="after:absolute after:inset-0"
+												aria-label={`View project: ${project.title}`}
 											>
 												View Project
 											</Link>
@@ -268,6 +270,7 @@ function Home() {
 												key={link.href}
 												asChild
 												variant="action"
+												className="relative"
 												size="sm"
 											>
 												<a href={link.href} target="_blank" rel="noreferrer">
