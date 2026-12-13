@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExternalLink } from "lucide-react";
+import {
+	ArrowDown,
+	ExternalLink,
+	Github,
+	Linkedin,
+	Mail,
+	MapPin,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,46 +19,68 @@ export const Route = createFileRoute("/")({
 	component: Home,
 });
 
+const resumeAnchor = "resume";
 const homeData = getHomeData();
 const person = getPersonData();
-const revealViewport = { once: true, amount: 0.2 };
-const revealTransition = { duration: 0.55, ease: [0.16, 1, 0.3, 1] as const };
+const revealViewport = {
+	once: true,
+	amount: 0.01,
+	margin: "0px 0px 240px 0px",
+} as const;
+const revealTransition = { duration: 0.32, ease: [0.16, 1, 0.3, 1] as const };
+const revealDelay = (index: number, step: number) =>
+	Math.min(index * step, 0.08);
 
 function Home() {
 	const { profileLinks, education, experiences, skills } = homeData;
 
 	return (
 		<div className="space-y-10">
-			<motion.section
-				className="space-y-5"
-				initial={{ opacity: 0, y: 24 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				viewport={revealViewport}
-				transition={revealTransition}
-			>
-				<h1 className="font-pixel-square text-5xl tracking-tight uppercase md:text-7xl">
-					{person.name}
-				</h1>
-				<p className="max-w-4xl font-pixel-grid text-base leading-7 text-muted-foreground">
-					{person.contactLine}
-				</p>
-				<div className="flex flex-wrap gap-2">
-					{profileLinks.map((item) => (
-						<Button key={item.label} asChild variant="outline" size="sm">
-							<a href={item.href}>{item.label}</a>
-						</Button>
-					))}
+			<section className="pond">
+				<div className="relative text-center">
+					<h1 className="font-pixel-square text-[clamp(3.5rem,11vw,9.5rem)] leading-none tracking-[-0.06em]">
+						{person.name}
+						<span className="text-[#ff783e]">.</span>
+					</h1>
+					<p className="mt-4 flex items-center justify-center gap-2 text-[#acc5ce]">
+						<MapPin size={16} />
+						{person.contactLine.split(" | ")[1]}
+					</p>
+					<div className="mt-8 flex justify-center gap-5 sm:gap-8">
+						<a href={`mailto:${person.contactLine.split(" | ")[0]}`}>
+							<Mail />
+							Email
+						</a>
+						{profileLinks.map((item) => (
+							<a key={item.href} href={item.href}>
+								{item.href.includes("github.com") ? (
+									<>
+										<Github />
+										GitHub
+									</>
+								) : (
+									<>
+										<Linkedin />
+										LinkedIn
+									</>
+								)}
+							</a>
+						))}
+					</div>
 				</div>
-				<Button asChild variant="primary" size="sm" className="inline-flex">
-					<Link to="/projects">View All Projects</Link>
-				</Button>
-			</motion.section>
-
-			<Separator />
+				<a
+					className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[#acc5ce]"
+					href={`#${resumeAnchor}`}
+				>
+					<ArrowDown />
+					Résumé
+				</a>
+			</section>
 
 			<motion.section
+				id={resumeAnchor}
 				className="space-y-4"
-				initial={{ opacity: 0, y: 24 }}
+				initial={{ opacity: 0, y: 16 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={revealViewport}
 				transition={revealTransition}
@@ -63,10 +92,13 @@ function Home() {
 					{education.map((item, index) => (
 						<motion.div
 							key={`${item.degree}-${item.period}`}
-							initial={{ opacity: 0, y: 18 }}
+							initial={{ opacity: 0, y: 12 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={revealViewport}
-							transition={{ ...revealTransition, delay: index * 0.08 }}
+							transition={{
+								...revealTransition,
+								delay: revealDelay(index, 0.025),
+							}}
 						>
 							<Card className="rounded-none border border-border shadow-none">
 								<CardHeader className="space-y-3">
@@ -100,7 +132,7 @@ function Home() {
 
 			<motion.section
 				className="space-y-4"
-				initial={{ opacity: 0, y: 24 }}
+				initial={{ opacity: 0, y: 16 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={revealViewport}
 				transition={revealTransition}
@@ -112,10 +144,13 @@ function Home() {
 					{experiences.map((item, index) => (
 						<motion.div
 							key={`${item.role}-${item.org}`}
-							initial={{ opacity: 0, y: 18 }}
+							initial={{ opacity: 0, y: 12 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={revealViewport}
-							transition={{ ...revealTransition, delay: index * 0.08 }}
+							transition={{
+								...revealTransition,
+								delay: revealDelay(index, 0.025),
+							}}
 						>
 							<Card className="rounded-none border border-border shadow-none">
 								<CardHeader className="space-y-3">
@@ -156,7 +191,7 @@ function Home() {
 
 			<motion.section
 				className="space-y-5"
-				initial={{ opacity: 0, y: 24 }}
+				initial={{ opacity: 0, y: 16 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={revealViewport}
 				transition={revealTransition}
@@ -178,10 +213,13 @@ function Home() {
 					{featuredProjects.map((project, index) => (
 						<motion.div
 							key={project.slug}
-							initial={{ opacity: 0, y: 18 }}
+							initial={{ opacity: 0, y: 12 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={revealViewport}
-							transition={{ ...revealTransition, delay: index * 0.1 }}
+							transition={{
+								...revealTransition,
+								delay: revealDelay(index, 0.025),
+							}}
 						>
 							<Card className="h-full rounded-none border border-border shadow-none">
 								{project.image ? (
@@ -213,7 +251,7 @@ function Home() {
 										{project.summary}
 									</p>
 									<div className="flex flex-wrap gap-2">
-										<Button asChild variant="primary" size="sm">
+										<Button asChild variant="outline" size="sm">
 											<Link
 												to="/projects/$slug"
 												params={{ slug: project.slug }}
@@ -246,7 +284,7 @@ function Home() {
 
 			<motion.section
 				className="space-y-4"
-				initial={{ opacity: 0, y: 24 }}
+				initial={{ opacity: 0, y: 16 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={revealViewport}
 				transition={revealTransition}
@@ -258,10 +296,13 @@ function Home() {
 					{skills.map((item, index) => (
 						<motion.div
 							key={item.label}
-							initial={{ opacity: 0, y: 18 }}
+							initial={{ opacity: 0, y: 12 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={revealViewport}
-							transition={{ ...revealTransition, delay: index * 0.07 }}
+							transition={{
+								...revealTransition,
+								delay: revealDelay(index, 0.02),
+							}}
 						>
 							<Card className="rounded-none border border-border shadow-none">
 								<CardHeader>

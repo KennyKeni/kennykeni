@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -17,8 +16,6 @@ const navItems = getHeaderNav();
 const person = getPersonData();
 
 export default function Header() {
-	const [isMobileNavVisible, setIsMobileNavVisible] = useState(true);
-	const lastScrollY = useRef(0);
 	const pathname = useRouterState({
 		select: (state) => state.location.pathname,
 	});
@@ -28,53 +25,25 @@ export default function Header() {
 	const isProjectsRoute =
 		pathname === "/projects" || pathname.startsWith("/projects/");
 
-	useEffect(() => {
-		lastScrollY.current = window.scrollY;
-		let animationFrame = 0;
-
-		const updateNavVisibility = () => {
-			const currentScrollY = window.scrollY;
-
-			if (currentScrollY <= 16 || currentScrollY < lastScrollY.current) {
-				setIsMobileNavVisible(true);
-			} else if (currentScrollY > lastScrollY.current && currentScrollY > 64) {
-				setIsMobileNavVisible(false);
-			}
-
-			lastScrollY.current = currentScrollY;
-			animationFrame = 0;
-		};
-
-		const handleScroll = () => {
-			if (animationFrame === 0) {
-				animationFrame = window.requestAnimationFrame(updateNavVisibility);
-			}
-		};
-
-		window.addEventListener("scroll", handleScroll, { passive: true });
-
-		return () => {
-			window.removeEventListener("scroll", handleScroll);
-			if (animationFrame !== 0) {
-				window.cancelAnimationFrame(animationFrame);
-			}
-		};
-	}, []);
-
 	return (
-		<header
-			data-mobile-nav={isMobileNavVisible ? "visible" : "hidden"}
-			className={cn(
-				"sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur transition-transform duration-200 ease-out motion-reduce:transition-none lg:static lg:translate-y-0",
-				isMobileNavVisible ? "translate-y-0" : "-translate-y-full",
-			)}
-		>
-			<div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-4 lg:flex-row lg:items-center lg:justify-between lg:py-6">
-				<Link
-					to="/"
-					className="hidden font-pixel-square text-lg tracking-wide text-foreground uppercase lg:block"
-				>
-					{person.name}
+		<header className="site-header relative z-50" data-home={pathname === "/"}>
+			<div className="flex items-center justify-between">
+				<Link to="/">
+					<svg
+						width="48"
+						height="30"
+						viewBox="0 0 24 15"
+						role="img"
+						aria-label={person.name}
+					>
+						<title>{person.name}</title>
+						<path
+							fill="#ff783e"
+							d="M0 3h2v1h2v2h2V5h2V4h4V2h4v2h4v1h2v2h1v2h-2v1h-3v1h-4v2h-3v-2H8v-1H6V9H4v2H2v1H0V9h1V6H0Z"
+						/>
+						<path fill="#fff6de" d="M8 4h4v3h-2v3H8zM15 4h3v2h-2v5h-3V8h2z" />
+						<path fill="#071621" d="M19 6h1v1h-1z" />
+					</svg>
 				</Link>
 				<nav
 					aria-label="Primary navigation"
@@ -91,7 +60,7 @@ export default function Header() {
 										className={cn(
 											"group",
 											isProjectsRoute
-												? "!border-foreground !bg-foreground !text-white hover:!text-white"
+												? "!text-[#ff783e] !border-transparent"
 												: undefined,
 										)}
 									>
@@ -114,8 +83,7 @@ export default function Header() {
 													"w-full justify-start font-bold",
 												)}
 												activeProps={{
-													className:
-														"!border-foreground !bg-foreground !text-white hover:!text-white",
+													className: "!text-[#ff783e] !border-transparent",
 												}}
 											>
 												All Projects
@@ -131,8 +99,7 @@ export default function Header() {
 														"w-full justify-start font-bold",
 													)}
 													activeProps={{
-														className:
-															"!border-foreground !bg-foreground !text-white hover:!text-white",
+														className: "!text-[#ff783e] !border-transparent",
 													}}
 												>
 													{project.title}
@@ -144,14 +111,7 @@ export default function Header() {
 							</DropdownMenu>
 						) : (
 							<Button key={item.to} asChild variant="nav" size="md">
-								<Link
-									to={item.to}
-									activeOptions={{ exact: item.to === "/" }}
-									activeProps={{
-										className:
-											"!border-foreground !bg-foreground !text-white hover:!text-white",
-									}}
-								>
+								<Link to={item.to} activeOptions={{ exact: item.to === "/" }}>
 									{item.label}
 								</Link>
 							</Button>

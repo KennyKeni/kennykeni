@@ -1,6 +1,6 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-
 import Header from "../components/Header";
+import { Pond } from "../components/Pond";
 
 import appCss from "../styles.css?url";
 
@@ -48,7 +48,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<head>
 				<HeadContent />
 			</head>
-			<body>
+			<body className="pond-page isolate">
+				<Pond />
 				<Header />
 				<main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
 				<Scripts />

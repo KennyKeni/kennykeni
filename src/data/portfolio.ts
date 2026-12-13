@@ -85,17 +85,20 @@ const portfolioSource = {
 		],
 		experiences: [
 			{
-				role: "Incoming Software Engineer Intern, Workplace",
+				role: "Software Engineering Intern, Workplace",
 				org: "Verkada",
 				location: "San Mateo, CA",
-				period: "Fall 2026",
-				bullets: ["Incoming intern on Verkada's Workplace team."],
+				period: "Aug 2026 - Present",
+				bullets: [
+					"Designing and building automatic translation for guest sign-in flows and responses using Gemini, Flask, React, and TypeScript on a platform that handles 2.4 million visits per month.",
+					"Fixed production bugs that displayed incorrect addresses and prevented guests from retrieving saved information.",
+				],
 			},
 			{
 				role: "Software Engineering Intern, Infrastructure & Network Observability",
 				org: "Zayo Group",
 				location: "Denver, CO",
-				period: "June 2026 - Present",
+				period: "June 2026 - Aug 2026",
 				bullets: [
 					"Built Backstage self-service flows that bind platform capabilities to services through a platform.yaml contract.",
 					"Worked across GitLab, Helm, and Terraform provisioning paths for internal infrastructure and network observability workflows.",

@@ -145,15 +145,6 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-pixel-grid);
-    background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--background) 92%, white) 0%, var(--background) 100%);
-    background-size:
-      36px 36px,
-      36px 36px,
-      100% 100%;
-    background-attachment: fixed;
     text-rendering: geometricPrecision;
   }
 
@@ -185,4 +176,121 @@
   .font-pixel-line {
     font-family: var(--font-pixel-line);
   }
+}
+
+.site-header[data-home="true"] {
+  position: absolute;
+  width: 100%;
+}
+.site-header > div {
+  padding: 1.6rem 4vw;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-header > div > a { display: block; }
+.site-header nav { gap: clamp(12px, 3vw, 44px); }
+.site-header nav > :is(a,button), .pond {
+  font: 14px ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color: #f5f4eb;
+}
+.site-header nav > :is(a,button) {
+  padding-inline: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  border: none;
+  background: transparent !important;
+}
+.site-header nav > :is([aria-current], a:hover, button:hover),
+.pond a:hover, .pond-toggle:hover { color: #ff783e !important; }
+.pond {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  margin: -2.5rem calc(50% - 50vw) 4rem;
+  min-height: max(480px, 100svh);
+}
+body.pond-page {
+  background: #071621;
+  overflow-x: clip;
+}
+.pond-page {
+  --foreground: #f5f4eb;
+  --card-foreground: var(--foreground);
+  --muted-foreground: #c3d7df;
+  --background: #071621;
+  --popover: #0b202e;
+  --popover-foreground: var(--foreground);
+  --secondary: transparent;
+  --secondary-foreground: #93d1bc;
+  --accent: #133142;
+  --accent-foreground: #ff925f;
+  --card: transparent;
+  --border: #acc5ce40;
+  color: var(--foreground);
+}
+.pond-page h2 { color: #ff925f; }
+.pond-page section:not(.pond) a:hover {
+  background: transparent;
+  color: #ff925f;
+  border-color: currentColor;
+}
+.pond-page [data-slot="card"] { border: none; }
+.pond-page :is([data-slot="card-header"], [data-slot="card-content"]) {
+  padding-inline: 0;
+}
+.pond a, .pond-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  cursor: pointer;
+  transition: color .2s;
+}
+.pond svg, .pond-toggle svg { width: 17px; height: 17px; }
+@media (max-width: 480px) {
+  .pond, .site-header nav > :is(a,button) { font-size: 13px; }
+}
+.pond-page section:not(.pond) {
+  text-shadow: 0 0 3px #071621, 0 1px 2px #071621;
+}
+
+.pond-page main :is(article, section:not(.pond), [data-slot="card"]) {
+  text-shadow: 0 1px 3px #071621;
+}
+.pond-page main :is(article > header,section:not(.pond)) > h1 {
+  color: #ff925f;
+}
+.pond-page main a[data-slot="button"] {
+  color: #f5f4eb;
+  background: transparent;
+  border-color: #acc5ce70;
+  text-shadow: none;
+}
+.pond-page main a[data-slot="button"]:hover {
+  border-color: currentColor;
+  color: #ff925f;
+}
+.pond-page article { max-width: 50rem; margin-inline: auto; }
+.pond-page .prose {
+  --tw-prose-body: #d0e2e9;
+  --tw-prose-headings: #f5f4eb;
+  --tw-prose-bold: #f5f4eb;
+  --tw-prose-links: #ff925f;
+  --tw-prose-code: #98d6bd;
+  --tw-prose-quotes: #acc5ce;
+  --tw-prose-bullets: #ff925f;
+  --tw-prose-counters: #ff925f;
+  --tw-prose-pre-bg: #0b202e;
+  font: 1rem/1.85 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.pond-page .prose :is(h2,h3,h4) { font-family: var(--font-pixel-square); }
+.pond-page main :is([data-slot="badge"], a[data-slot="button"]),
+.pond-page [data-slot="dropdown-menu-content"] a {
+  font: 12px/1.45 ui-monospace, monospace;
+  letter-spacing: .02em;
+}
+.pond-page [data-slot="card-content"] p {
+  font: 14px/1.7 ui-monospace, monospace;
 }
